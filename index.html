@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TFC Food Order App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <img class="brand-logo" src="assets/tfc-logo.svg" alt="TFC The Foods' Culture" />
+        <p class="hero__eyebrow">Luxury Flavor, Fast Service</p>
+        <h1>TFC Food Order</h1>
+        <p>Build your order, schedule pickup, and enjoy premium crispy meals in minutes.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel__header">
+          <h2>Signature Menu</h2>
+          <p>Choose your favorites and add them to your cart.</p>
+        </div>
+        <div id="menu" class="menu-grid" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel cart-panel">
+        <div class="panel__header">
+          <h2>Your Cart</h2>
+          <p>Review your order before checkout.</p>
+        </div>
+
+        <ul id="cart-items" class="cart-list"></ul>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="subtotal">$0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Tax (8%)</span>
+            <strong id="tax">$0.00</strong>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <strong id="total">$0.00</strong>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="checkout-form">
+          <label>
+            Name
+            <input type="text" id="customer-name" required placeholder="Your name" />
+          </label>
+          <label>
+            Phone
+            <input type="tel" id="customer-phone" required placeholder="(555) 555-5555" />
+          </label>
+          <label>
+            Pickup Time
+            <input type="time" id="pickup-time" required />
+          </label>
+          <button type="submit" class="btn btn--primary">Place Order</button>
+        </form>
+
+        <p id="order-message" class="order-message" role="status" aria-live="polite"></p>
+      </aside>
+    </main>
+
+    <template id="menu-item-template">
+      <article class="menu-item">
+        <div>
+          <h3 class="item-name"></h3>
+          <p class="item-desc"></p>
+        </div>
+        <div class="item-footer">
+          <strong class="item-price"></strong>
+          <button class="btn">Add to cart</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
